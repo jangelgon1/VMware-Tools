@@ -1,0 +1,26 @@
+CreateVlansGUI - Creación masiva de VLANs en VMware (PowerCLI + GUI)
+
+Copyright (c) 2026 Jose Angel / Versia Sistemas TI
+Todos los derechos reservados.
+
+Este programa es software libre distribuido bajo la licencia MIT.
+Consulte el fichero LICENSE para los términos completos.
+
+Autor:        Jose Angel
+Proyecto:     CreateVlansGUI
+Versión:      1.0.0
+Contacto:     joseangel.gonzalez@versia.com
+Repositorio:  https://github.com/jangelgon1/VMware-Tools
+Licencia:     MIT
+
+Tecnologías utilizadas:
+- PowerShell 5.1+
+- VMware PowerCLI (módulo VMware.PowerCLI)
+- Windows Forms (.NET Framework)
+- PS2EXE (para la generación del ejecutable)
+
+AVISO LEGAL:
+EL SOFTWARE SE PROPORCIONA "TAL CUAL", SIN GARANTÍA DE NINGÚN TIPO,
+EXPRESA O IMPLÍCITA. EN NINGÚN CASO LOS AUTORES SERÁN RESPONSABLES DE
+DAÑOS DERIVADOS DEL USO DE ESTE PROGRAMA. EL USUARIO ES RESPONSABLE DE
+VALIDAR LOS CAMBIOS EN SUS ENTORNOS DE PRODUCCIÓN ANTES DE EJECUTARLOS.
