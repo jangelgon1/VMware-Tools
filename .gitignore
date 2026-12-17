@@ -1,4 +1,15 @@
+# Salidas del script
 *.log
-*.csv
+resultado_vlans_*.csv
+
+# Binarios / compilados
 *.exe
-icono.ico
+*.ico
+
+# Temporales de PowerShell
+*.tmp
+*.bak
+
+# Sistema
+Thumbs.db
+desktop.ini
