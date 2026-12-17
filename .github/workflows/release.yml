@@ -45,7 +45,7 @@ jobs:
         shell: pwsh
         run: |
           $version = "${{ github.ref_name }}".TrimStart('v')
-          $args = @(
+          .$ps2exeParams = @(
             '-InputFile', '.\create_vlans_gui.ps1',
             '-OutputFile', '.\CreateVlansGUI.exe',
             '-NoConsole',
@@ -58,7 +58,7 @@ jobs:
             '-Copyright', 'Copyright (c) 2026 Jose Angel / Versia Sistemas TI'
           )
           if (Test-Path '.\icono.ico') {
-            $args += @('-IconFile', '.\icono.ico')
+            .$ps2exeParams += @('-IconFile', '.\icono.ico')
           }
           Invoke-PS2EXE @args
 
