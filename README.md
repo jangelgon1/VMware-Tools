@@ -9,6 +9,7 @@
 [![GitHub last commit](https://img.shields.io/github/last-commit/jangelgon1/VMware-Tools)](https://github.com/jangelgon1/VMware-Tools/commits/main)
 [![GitHub issues](https://img.shields.io/github/issues/jangelgon1/VMware-Tools)](https://github.com/jangelgon1/VMware-Tools/issues)
 [![GitHub stars](https://img.shields.io/github/stars/jangelgon1/VMware-Tools)](https://github.com/jangelgon1/VMware-Tools/stargazers)
+[![Build & Release](https://github.com/jangelgon1/VMware-Tools/actions/workflows/release.yml/badge.svg)](https://github.com/jangelgon1/VMware-Tools/actions/workflows/release.yml)
 [![Build Status](https://github.com/jangelgon1/VMware-Tools/actions/workflows/ci.yml/badge.svg)](https://github.com/jangelgon1/VMware-Tools/actions)
 
 Script en PowerShell con interfaz gráfica (WinForms) para crear **grupos de puertos (VLANs) de forma masiva** en hosts ESXi gestionados por vCenter, tanto sobre **vSwitch estándar** como sobre **vSwitch distribuido (vDS)**.
