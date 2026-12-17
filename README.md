@@ -5,11 +5,11 @@
 ![Platform](https://img.shields.io/badge/Platform-Windows-lightgrey?logo=windows)
 [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
-[![GitHub release](https://img.shields.io/github/v/release/TU_USUARIO/TU_REPO?sort=semver)](https://github.com/TU_USUARIO/TU_REPO/releases)
-[![GitHub last commit](https://img.shields.io/github/last-commit/TU_USUARIO/TU_REPO)](https://github.com/TU_USUARIO/TU_REPO/commits/main)
-[![GitHub issues](https://img.shields.io/github/issues/TU_USUARIO/TU_REPO)](https://github.com/TU_USUARIO/TU_REPO/issues)
-[![GitHub stars](https://img.shields.io/github/stars/TU_USUARIO/TU_REPO)](https://github.com/TU_USUARIO/TU_REPO/stargazers)
-[![Build Status](https://github.com/TU_USUARIO/TU_REPO/actions/workflows/ci.yml/badge.svg)](https://github.com/TU_USUARIO/TU_REPO/actions)
+[![GitHub release](https://img.shields.io/github/v/release/jangelgon1/VMware-Tools?sort=semver)](https://github.com/jangelgon1/VMware-Tools/releases)
+[![GitHub last commit](https://img.shields.io/github/last-commit/jangelgon1/VMware-Tools)](https://github.com/jangelgon1/VMware-Tools/commits/main)
+[![GitHub issues](https://img.shields.io/github/issues/jangelgon1/VMware-Tools)](https://github.com/jangelgon1/VMware-Tools/issues)
+[![GitHub stars](https://img.shields.io/github/stars/jangelgon1/VMware-Tools)](https://github.com/jangelgon1/VMware-Tools/stargazers)
+[![Build Status](https://github.com/jangelgon1/VMware-Tools/actions/workflows/ci.yml/badge.svg)](https://github.com/jangelgon1/VMware-Tools/actions)
 
 Script en PowerShell con interfaz gráfica (WinForms) para crear **grupos de puertos (VLANs) de forma masiva** en hosts ESXi gestionados por vCenter, tanto sobre **vSwitch estándar** como sobre **vSwitch distribuido (vDS)**.
 
