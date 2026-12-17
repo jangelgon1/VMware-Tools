@@ -1,0 +1,81 @@
+name: Build & Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup PowerShell
+        shell: pwsh
+        run: |
+          $PSVersionTable
+          Set-PSRepository -Name PSGallery -InstallationPolicy Trusted
+
+      - name: Install ps2exe
+        shell: pwsh
+        run: |
+          Install-Module -Name ps2exe -Scope CurrentUser -Force -AllowClobber
+
+      - name: Validar sintaxis del script
+        shell: pwsh
+        run: |
+          $errors = $null
+          [System.Management.Automation.Language.Parser]::ParseFile(
+            "${{ github.workspace }}\create_vlans_gui.ps1",
+            [ref]$null,
+            [ref]$errors
+          ) | Out-Null
+          if ($errors.Count -gt 0) {
+            $errors | ForEach-Object { Write-Error $_.Message }
+            exit 1
+          }
+
+      - name: Compilar EXE
+        shell: pwsh
+        run: |
+          $version = "${{ github.ref_name }}".TrimStart('v')
+          $args = @(
+            '-InputFile', '.\create_vlans_gui.ps1',
+            '-OutputFile', '.\CreateVlansGUI.exe',
+            '-NoConsole',
+            '-STA',
+            '-Title', 'Creación masiva de VLANs',
+            '-Description', 'Herramienta PowerCLI para crear VLANs en ESXi/vDS',
+            '-Company', 'Versia Sistemas TI',
+            '-Product', 'CreateVlansGUI',
+            '-Version', "$version.0",
+            '-Copyright', 'Copyright (c) 2026 Jose Angel / Versia Sistemas TI'
+          )
+          if (Test-Path '.\icono.ico') {
+            $args += @('-IconFile', '.\icono.ico')
+          }
+          Invoke-PS2EXE @args
+
+      - name: Empaquetar release
+        shell: pwsh
+        run: |
+          $stage = "${{ github.workspace }}\release"
+          New-Item -ItemType Directory -Path $stage -Force | Out-Null
+          Copy-Item '.\CreateVlansGUI.exe' $stage
+          Copy-Item '.\COPYRIGHT.txt'     $stage -ErrorAction SilentlyContinue
+          Copy-Item '.\LICENSE'           $stage -ErrorAction SilentlyContinue
+          Copy-Item '.\README.md'         $stage -ErrorAction SilentlyContinue
+          Copy-Item '.\CHANGELOG.md'      $stage -ErrorAction SilentlyContinue
+          Compress-Archive -Path "$stage\*" -DestinationPath ".\CreateVlansGUI-${{ github.ref_name }}.zip" -Force
+
+      - name: Crear Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: CreateVlansGUI-${{ github.ref_name }}.zip
+          generate_release_notes: true
